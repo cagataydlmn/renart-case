@@ -5,7 +5,7 @@ let server = express();
 
 server.use(express.json());
 server.use(cors()); 
-
+const port = process.env.port ||4000;
 async function getGoldPrice() {
   try {
     const response = await fetch(
@@ -70,6 +70,6 @@ server.get('/', async (req, res) => {
   }
 });
 
-server.listen(3001, () => {
-  console.log("Server is running on port 3001");
+server.listen(port, () => {
+  console.log("Server is running on port 4000");
 });
