@@ -9,10 +9,10 @@ const port = process.env.port ||4000;
 async function getGoldPrice() {
   try {
     const response = await fetch(
-      "https://api.metalpriceapi.com/v1/latest?api_key=47df39d75128db87820c761db1aa5087&base=USD&currencies=EUR,XAU,XAG"
+      "https://api.metals.dev/v1/latest?api_key=DIKSMDORWGYTTWEMWMBZ160EMWMBZ&currency=USD&unit=toz"
     );
     const data = await response.json();
-    return data.rates.USDXAU / 31.1035;
+    return data.metals.gold / 31.1035;
   } catch (error) {
     console.log('Altın fiyatı çekilirken hata:', error);
     return 1; // API çalışmazsa sabit değer
